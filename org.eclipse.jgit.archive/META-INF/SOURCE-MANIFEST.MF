@@ -3,5 +3,6 @@ Bundle-ManifestVersion: 2
 Bundle-Name: org.eclipse.jgit.archive - Sources
 Bundle-SymbolicName: org.eclipse.jgit.archive.source
 Bundle-Vendor: Eclipse.org - JGit
-Bundle-Version: 5.1.17.qualifier
-Eclipse-SourceBundle: org.eclipse.jgit.archive;version="5.1.17.qualifier";roots="."
+Bundle-Version: 5.1.17.202204082217-gerritforge-r
+Eclipse-SourceBundle: org.eclipse.jgit.archive;version="5.1.17.202204082217-gerritforge-r";roots="."
+>>>>>>> f3d07f664 (JGit v5.1.16.202106041830-r)

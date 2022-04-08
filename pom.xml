@@ -51,7 +51,7 @@
   <groupId>org.eclipse.jgit</groupId>
   <artifactId>org.eclipse.jgit-parent</artifactId>
   <packaging>pom</packaging>
-  <version>5.1.17-SNAPSHOT</version>
+  <version>5.1.17.202204082217-gerritforge-r</version>
 
   <name>JGit - Parent</name>
   <url>${jgit-url}</url>
