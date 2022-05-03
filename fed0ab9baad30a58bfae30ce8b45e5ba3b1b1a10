@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b7d44e_9fc6a992",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/internal/storage/file/RefDirectory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2022-05-03T15:32:42Z",
+      "side": 0,
+      "message": "Why we are not using `DigestInputStream` anymore in the new version?",
+      "range": {
+        "startLine": 917,
+        "startChar": 9,
+        "endLine": 917,
+        "endChar": 26
+      },
+      "revId": "fed0ab9baad30a58bfae30ce8b45e5ba3b1b1a10",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
