@@ -39,6 +39,30 @@
       },
       "revId": "5cdb38aef0ae5d64056689e8e5e019df8b999741",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78500a84_00a7fb0b",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/lib/RefDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2022-05-03T23:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945960bc_4fc29253",
+      "range": {
+        "startLine": 412,
+        "startChar": 11,
+        "endLine": 412,
+        "endChar": 14
+      },
+      "revId": "5cdb38aef0ae5d64056689e8e5e019df8b999741",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
