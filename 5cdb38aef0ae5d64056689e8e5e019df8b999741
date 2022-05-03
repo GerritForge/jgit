@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2459915_e83e1360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2022-05-03T09:05:32Z",
+      "side": 1,
+      "message": "Manually verified and also verified by JGit CI: https://git.eclipse.org/r/c/jgit/jgit/+/190498",
+      "revId": "5cdb38aef0ae5d64056689e8e5e019df8b999741",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
