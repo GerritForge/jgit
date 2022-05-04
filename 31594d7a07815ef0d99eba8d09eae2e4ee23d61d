@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a68b051_65c7ff80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2022-05-04T12:01:47Z",
+      "side": 1,
+      "message": "I believe it needs more discussion on [1] as we are currently swallowing exceptions in the finally block (the unchecked ones).\n\n[1] https://git.eclipse.org/r/c/jgit/jgit/+/191742",
+      "revId": "31594d7a07815ef0d99eba8d09eae2e4ee23d61d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
