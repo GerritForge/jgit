@@ -22,6 +22,30 @@
       },
       "revId": "fed0ab9baad30a58bfae30ce8b45e5ba3b1b1a10",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b898b4e_4880cedb",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/internal/storage/file/RefDirectory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2022-05-05T12:45:43Z",
+      "side": 0,
+      "message": "It is just not needed, because the whole packed-refs are already fully in memory.",
+      "parentUuid": "12b7d44e_9fc6a992",
+      "range": {
+        "startLine": 917,
+        "startChar": 9,
+        "endLine": 917,
+        "endChar": 26
+      },
+      "revId": "fed0ab9baad30a58bfae30ce8b45e5ba3b1b1a10",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
