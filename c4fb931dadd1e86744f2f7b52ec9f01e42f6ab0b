@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d89415a_ef00a5df",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/BasePackConnection.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-04-11T16:13:58Z",
+      "side": 1,
+      "message": "The only issue with this approach is that *IF* you are pushing a branch that is in the `receive.hideRefs` patterns, then the client will not know if the remote ref actually exists or not and would risk to ask for creating instead of updating a ref.\n\nIn that case, which seems a misconfiguration to me, the push will fail because the remote ref already exists.",
+      "range": {
+        "startLine": 278,
+        "startChar": 7,
+        "endLine": 278,
+        "endChar": 33
+      },
+      "revId": "c4fb931dadd1e86744f2f7b52ec9f01e42f6ab0b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
