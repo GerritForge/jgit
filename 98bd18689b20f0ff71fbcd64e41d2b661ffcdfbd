@@ -22,6 +22,30 @@
       },
       "revId": "98bd18689b20f0ff71fbcd64e41d2b661ffcdfbd",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f5708c_d15e89ab",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/BasePackPushConnection.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-04-11T15:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae1c26d_c0edfe01",
+      "range": {
+        "startLine": 482,
+        "startChar": 28,
+        "endLine": 482,
+        "endChar": 37
+      },
+      "revId": "98bd18689b20f0ff71fbcd64e41d2b661ffcdfbd",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
