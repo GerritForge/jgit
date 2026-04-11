@@ -36,6 +36,7 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.Vector;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -1702,6 +1703,23 @@ public abstract class Transport implements AutoCloseable {
 	 */
 	public abstract PushConnection openPush() throws NotSupportedException,
 			TransportException;
+
+	/**
+	 * Begins a new connection for pushing into the remote repository.
+	 *
+	 * @param refsToPush hints on the refs that will be pushed to the remote. The transport
+	 *                   can either use it for optimising its processing or just ignore it.
+	 *
+	 * @return a fresh connection to push into the remote repository.
+	 * @throws org.eclipse.jgit.errors.NotSupportedException
+	 *             the implementation does not support pushing.
+	 * @throws org.eclipse.jgit.errors.TransportException
+	 *             the remote connection could not be established
+	 */
+	public PushConnection openPush(Set<String> refsToPush) throws NotSupportedException,
+		TransportException {
+		return openPush();
+	}
 
 	/**
 	 * {@inheritDoc}
