@@ -53,6 +53,8 @@ import org.eclipse.jgit.util.StringUtils;
 import org.eclipse.jgit.util.io.InterruptTimer;
 import org.eclipse.jgit.util.io.TimeoutInputStream;
 import org.eclipse.jgit.util.io.TimeoutOutputStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Base helper class for pack-based operations implementations. Provides partial
@@ -109,6 +111,8 @@ abstract class BasePackConnection extends BaseConnection {
 	protected final Set<ObjectId> additionalHaves = new HashSet<>();
 
 	private TransferConfig.ProtocolVersion protocol = TransferConfig.ProtocolVersion.V0;
+
+	private static final Logger LOG = LoggerFactory.getLogger(BasePackConnection.class);
 
 	BasePackConnection(PackTransport packTransport) {
 		transport = (Transport) packTransport;
@@ -268,6 +272,10 @@ abstract class BasePackConnection extends BaseConnection {
 			if (first && name.equals("capabilities^{}")) { //$NON-NLS-1$
 				// special line from git-receive-pack (protocol V0) to show
 				// capabilities when there are no refs to advertise
+				continue;
+			}
+
+			if (!name.startsWith(Constants.R_HEADS)) {
 				continue;
 			}
 
