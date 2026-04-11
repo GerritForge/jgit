@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.eclipse.jgit.api.errors.AbortedByHookException;
@@ -135,7 +136,8 @@ class PushProcess {
 					ProgressMonitor.UNKNOWN);
 
 			final PushResult res = new PushResult();
-			connection = transport.openPush();
+			Set<String> refsToPush = toPush.keySet();
+			connection = transport.openPush(refsToPush);
 			try {
 				res.setAdvertisedRefs(transport.getURI(), connection
 						.getRefsMap());

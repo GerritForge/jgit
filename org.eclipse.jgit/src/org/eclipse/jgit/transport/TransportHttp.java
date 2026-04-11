@@ -535,13 +535,20 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 	/** {@inheritDoc} */
 	@Override
 	public PushConnection openPush() throws NotSupportedException,
+		TransportException {
+		return openPush(Set.of());
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public PushConnection openPush(Set<String> refsToPush) throws NotSupportedException,
 			TransportException {
 		final String service = SVC_RECEIVE_PACK;
 		try {
 			final HttpConnection c = connect(service);
 			try (InputStream in = openInputStream(c)) {
 				if (isSmartHttp(c, service)) {
-					return smartPush(service, c, in);
+					return smartPush(service, c, in, refsToPush);
 				} else if (!useSmartHttp) {
 					final String msg = JGitText.get().smartHTTPPushDisabled;
 					throw new NotSupportedException(msg);
@@ -559,10 +566,10 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 	}
 
 	private PushConnection smartPush(String service, HttpConnection c,
-			InputStream in) throws IOException, TransportException {
+			InputStream in, Set<String> refsToPush) throws IOException, TransportException {
 		BufferedInputStream inBuf = new BufferedInputStream(in);
 		readSmartHeaders(inBuf, service);
-		SmartHttpPushConnection p = new SmartHttpPushConnection(inBuf);
+		SmartHttpPushConnection p = new SmartHttpPushConnection(inBuf, refsToPush);
 		p.setPeerUserAgent(c.getHeaderField(HttpSupport.HDR_SERVER));
 		return p;
 	}
@@ -1565,10 +1572,11 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 	}
 
 	class SmartHttpPushConnection extends BasePackPushConnection {
-		SmartHttpPushConnection(InputStream advertisement)
+		SmartHttpPushConnection(InputStream advertisement, Set<String> refsToPush)
 				throws TransportException {
 			super(TransportHttp.this);
 			statelessRPC = true;
+			this.allowAdvertisedRefs = refsToPush;
 
 			init(advertisement, DisabledOutputStream.INSTANCE);
 			outNeedsEnd = false;
