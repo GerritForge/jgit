@@ -39,6 +39,30 @@
       },
       "revId": "8870617b9b734d9c85d131a92ab607001b7c2d14",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f278898a_aec558da",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/BasePackConnection.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-04-11T12:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a5de53_9dd16bef",
+      "range": {
+        "startLine": 297,
+        "startChar": 11,
+        "endLine": 297,
+        "endChar": 15
+      },
+      "revId": "8870617b9b734d9c85d131a92ab607001b7c2d14",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
