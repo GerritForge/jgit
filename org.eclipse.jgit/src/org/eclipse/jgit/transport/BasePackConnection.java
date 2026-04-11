@@ -110,10 +110,14 @@ abstract class BasePackConnection extends BaseConnection {
 
 	private TransferConfig.ProtocolVersion protocol = TransferConfig.ProtocolVersion.V0;
 
+	private final String[] hideRefs;
+
 	BasePackConnection(PackTransport packTransport) {
 		transport = (Transport) packTransport;
 		local = transport.local;
 		uri = transport.uri;
+		hideRefs = local.getConfig().getStringList("receive", null, "hideRefs");
+		Arrays.sort(hideRefs ,Collections.reverseOrder());
 	}
 
 	TransferConfig.ProtocolVersion getProtocolVersion() {
@@ -271,6 +275,10 @@ abstract class BasePackConnection extends BaseConnection {
 				continue;
 			}
 
+			if (isHiddenRef(name)) {
+				continue;
+			}
+
 			final ObjectId id = toId(line, line.substring(0, 40));
 			if (name.equals(".have")) { //$NON-NLS-1$
 				additionalHaves.add(id);
@@ -281,6 +289,15 @@ abstract class BasePackConnection extends BaseConnection {
 		updateWithSymRefs(avail, symRefs);
 		available(avail);
 		return true;
+	}
+
+	private boolean isHiddenRef(String name) {
+		for (String hideRefPrefix : hideRefs) {
+			if (name.startsWith(hideRefPrefix)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
