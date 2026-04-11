@@ -271,6 +271,10 @@ abstract class BasePackConnection extends BaseConnection {
 				continue;
 			}
 
+			if (!name.startsWith(Constants.R_HEADS)) {
+				continue;
+			}
+
 			final ObjectId id = toId(line, line.substring(0, 40));
 			if (name.equals(".have")) { //$NON-NLS-1$
 				additionalHaves.add(id);
