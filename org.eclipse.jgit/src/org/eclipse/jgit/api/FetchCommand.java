@@ -87,6 +87,8 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 
 	private boolean unshallow;
 
+	private boolean checkObjectCollisions = false;
+
 	/**
 	 * Callback for status of fetch operation.
 	 *
@@ -234,6 +236,7 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 				transport.setDeepenSince(deepenSince);
 			}
 			transport.setDeepenNots(shallowExcludes);
+			transport.setCheckObjectCollisions(checkObjectCollisions);
 			configure(transport);
 			FetchResult result = transport.fetch(monitor,
 					applyOptions(refSpecs), initialBranch);
@@ -529,6 +532,20 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 	 */
 	public FetchCommand setInitialBranch(String branch) {
 		this.initialBranch = branch;
+		return this;
+	}
+
+	/**
+	 * Set whether incoming objects should be checked for collisions with
+	 * objects already present in the repository.
+	 *
+	 * @param checkObjectCollisions
+	 *            true to check incoming objects for collisions; false otherwise
+	 * @return {@code this}
+	 */
+	public FetchCommand setCheckObjectCollisions(boolean checkObjectCollisions) {
+		checkCallable();
+		this.checkObjectCollisions = checkObjectCollisions;
 		return this;
 	}
 
