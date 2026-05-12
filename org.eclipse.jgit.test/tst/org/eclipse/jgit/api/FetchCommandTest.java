@@ -97,6 +97,19 @@ public class FetchCommandTest extends RepositoryTestCase {
 	}
 
 	@Test
+	public void testFetchKeepsObjectCollisionChecksEnabled() throws Exception {
+		remoteGit.commit().setMessage("commit").call();
+		boolean[] checkObjectCollisions = new boolean[1];
+
+		git.fetch().setRemote("test")
+				.setTransportConfigCallback(
+						transport -> checkObjectCollisions[0] = transport.isCheckObjectCollisions())
+				.setRefSpecs("refs/heads/master:refs/heads/master").call();
+
+		assertTrue(checkObjectCollisions[0]);
+	}
+
+	@Test
 	public void testForcedFetch() throws Exception {
 		remoteGit.commit().setMessage("commit").call();
 		remoteGit.commit().setMessage("commit2").call();
