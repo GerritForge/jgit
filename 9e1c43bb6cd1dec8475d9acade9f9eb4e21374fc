@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6f8966_4181e891",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/BasePackFetchConnection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-05-12T11:39:11Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tparser.setCheckObjectCollisions(transport.isCheckObjectCollisions());\n```",
+      "range": {
+        "startLine": 1081,
+        "startChar": 0,
+        "endLine": 1083,
+        "endChar": 4
+      },
+      "revId": "9e1c43bb6cd1dec8475d9acade9f9eb4e21374fc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3939b54a_edc53ae1",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/Transport.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-05-12T11:39:11Z",
+      "side": 1,
+      "message": "```suggestion\n\tprivate boolean checkObjectCollisions \u003d false;\n```",
+      "range": {
+        "startLine": 805,
+        "startChar": 17,
+        "endLine": 805,
+        "endChar": 24
+      },
+      "revId": "9e1c43bb6cd1dec8475d9acade9f9eb4e21374fc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a479d9f2_4d8f9f21",
+        "filename": "org.eclipse.jgit/src/org/eclipse/jgit/transport/Transport.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-05-12T11:39:11Z",
+      "side": 1,
+      "message": "Why not just expose the ability to set `checkObjectCollisions`?",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 2
+      },
+      "revId": "9e1c43bb6cd1dec8475d9acade9f9eb4e21374fc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
