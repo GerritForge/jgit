@@ -1078,6 +1078,9 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 			parser.setAllowThin(thinPack);
 			parser.setObjectChecker(transport.getObjectChecker());
 			parser.setLockMessage(lockMessage);
+			if (transport.isClone()) {
+				parser.setCheckObjectCollisions(false);
+			}
 			packLock = parser.parse(monitor);
 			ins.flush();
 		} finally {

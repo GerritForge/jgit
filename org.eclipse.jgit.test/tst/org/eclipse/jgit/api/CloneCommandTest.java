@@ -145,6 +145,21 @@ public class CloneCommandTest extends RepositoryTestCase {
 	}
 
 	@Test
+	public void testCloneMarksTransportAsClone() throws Exception {
+		File directory = createTempDirectory("testCloneMarksTransportAsClone");
+		boolean[] isClone = new boolean[1];
+		Git git2 = Git.cloneRepository()
+				.setDirectory(directory)
+				.setURI(fileUri())
+				.setTransportConfigCallback(
+						transport -> isClone[0] = transport.isClone())
+				.call();
+
+		assertNotNull(git2);
+		assertTrue(isClone[0]);
+	}
+
+	@Test
 	public void testCloneRepositoryRefLogForLocalRefs()
 			throws IOException, JGitInternalException, GitAPIException {
 		File directory = createTempDirectory(

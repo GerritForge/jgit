@@ -87,6 +87,8 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 
 	private boolean unshallow;
 
+	private boolean isClone = false;
+
 	/**
 	 * Callback for status of fetch operation.
 	 *
@@ -234,6 +236,7 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 				transport.setDeepenSince(deepenSince);
 			}
 			transport.setDeepenNots(shallowExcludes);
+			transport.setClone(isClone);
 			configure(transport);
 			FetchResult result = transport.fetch(monitor,
 					applyOptions(refSpecs), initialBranch);
@@ -529,6 +532,19 @@ public class FetchCommand extends TransportCommand<FetchCommand, FetchResult> {
 	 */
 	public FetchCommand setInitialBranch(String branch) {
 		this.initialBranch = branch;
+		return this;
+	}
+
+	/**
+	 * Set whether this fetch is being performed as part of a clone.
+	 *
+	 * @param isClone
+	 *            true if this fetch is being performed as part of a clone
+	 * @return {@code this}
+	 */
+	public FetchCommand setClone(boolean isClone) {
+		checkCallable();
+		this.isClone = isClone;
 		return this;
 	}
 

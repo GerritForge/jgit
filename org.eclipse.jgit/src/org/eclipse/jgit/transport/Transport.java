@@ -802,6 +802,8 @@ public abstract class Transport implements AutoCloseable {
 
 	private List<String> deepenNots = new ArrayList<>();
 
+	private boolean isClone = false;
+
 	@Nullable
 	TransferConfig.ProtocolVersion protocol;
 
@@ -938,6 +940,26 @@ public abstract class Transport implements AutoCloseable {
 	 */
 	public void setFetchThin(boolean fetchThin) {
 		this.fetchThin = fetchThin;
+	}
+
+	/**
+	 * Whether this transport is being used for the initial fetch of a clone.
+	 *
+	 * @return true if this fetch is part of clone setup; false otherwise
+	 */
+	public boolean isClone() {
+		return isClone;
+	}
+
+	/**
+	 * Configure whether this transport is being used for the initial fetch of
+	 * a clone.
+	 *
+	 * @param isClone
+	 *            true if this fetch is part of clone setup; false otherwise
+	 */
+	public void setClone(boolean isClone) {
+		this.isClone = isClone;
 	}
 
 	/**

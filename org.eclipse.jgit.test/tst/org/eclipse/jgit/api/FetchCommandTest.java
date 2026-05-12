@@ -10,6 +10,7 @@
 package org.eclipse.jgit.api;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -94,6 +95,19 @@ public class FetchCommandTest extends RepositoryTestCase {
 		assertEquals(defaultBranchSha1, remoteRef.getObjectId());
 		assertNotNull(git.getRepository().getReflogReader(remoteRef.getName())
 				.getLastEntry());
+	}
+
+	@Test
+	public void testFetchDoesNotMarkTransportAsClone() throws Exception {
+		remoteGit.commit().setMessage("commit").call();
+		boolean[] isClone = new boolean[1];
+
+		git.fetch().setRemote("test")
+				.setTransportConfigCallback(
+						transport -> isClone[0] = transport.isClone())
+				.setRefSpecs("refs/heads/master:refs/heads/master").call();
+
+		assertFalse(isClone[0]);
 	}
 
 	@Test

@@ -320,6 +320,7 @@ public class CloneCommand extends TransportCommand<CloneCommand, Git> {
 			command.setShallowSince(shallowSince);
 		}
 		command.setShallowExcludes(shallowExcludes);
+		command.setClone(true);
 		configure(command);
 
 		return command.call();
