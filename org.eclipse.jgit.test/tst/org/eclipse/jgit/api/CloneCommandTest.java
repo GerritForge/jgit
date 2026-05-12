@@ -145,6 +145,21 @@ public class CloneCommandTest extends RepositoryTestCase {
 	}
 
 	@Test
+	public void testCloneDisablesObjectCollisionChecks() throws Exception {
+		File directory = createTempDirectory("testCloneDisablesObjectCollisionChecks");
+		boolean[] checkObjectCollisions = new boolean[1];
+		Git git2 = Git.cloneRepository()
+				.setDirectory(directory)
+				.setURI(fileUri())
+				.setTransportConfigCallback(
+						transport -> checkObjectCollisions[0] = transport.isCheckObjectCollisions())
+				.call();
+
+		assertNotNull(git2);
+		assertFalse(checkObjectCollisions[0]);
+	}
+
+	@Test
 	public void testCloneRepositoryRefLogForLocalRefs()
 			throws IOException, JGitInternalException, GitAPIException {
 		File directory = createTempDirectory(
