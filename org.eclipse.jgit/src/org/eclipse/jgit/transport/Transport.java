@@ -802,6 +802,8 @@ public abstract class Transport implements AutoCloseable {
 
 	private List<String> deepenNots = new ArrayList<>();
 
+	private boolean checkObjectCollisions = true;
+
 	@Nullable
 	TransferConfig.ProtocolVersion protocol;
 
@@ -938,6 +940,27 @@ public abstract class Transport implements AutoCloseable {
 	 */
 	public void setFetchThin(boolean fetchThin) {
 		this.fetchThin = fetchThin;
+	}
+
+	/**
+	 * Whether incoming objects should be checked for collisions with existing
+	 * repository objects.
+	 *
+	 * @return true if collision checks are enabled; false otherwise
+	 */
+	public boolean isCheckObjectCollisions() {
+		return checkObjectCollisions;
+	}
+
+	/**
+	 * Configure whether incoming objects should be checked for collisions with
+	 * existing repository objects.
+	 *
+	 * @param checkObjectCollisions
+	 *            true to enable collision checks; false otherwise
+	 */
+	public void setCheckObjectCollisions(boolean checkObjectCollisions) {
+		this.checkObjectCollisions = checkObjectCollisions;
 	}
 
 	/**
