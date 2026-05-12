@@ -177,7 +177,7 @@ public abstract class PackParser {
 		hdrBuf = new byte[64];
 		tempObjectId = new MutableObjectId();
 		packDigest = Constants.newMessageDigest();
-		checkObjectCollisions = true;
+		checkObjectCollisions = false;
 	}
 
 	/**
