@@ -62,6 +62,8 @@ class PackDirectory {
 
 	private static final int MAX_PACKLIST_RESCAN_ATTEMPTS = 5;
 
+	private static final long MIN_INTERVAL_BETWEEN_FOLDER_CHECKS_MSEC = 10000L;
+
 	private static final PackList NO_PACKS = new PackList(FileSnapshot.DIRTY,
 			new Pack[0]);
 
@@ -70,6 +72,8 @@ class PackDirectory {
 	private final AtomicReference<PackList> packList;
 
 	private final boolean trustFolderStat;
+
+	private long lastFolderCheck;
 
 	/**
 	 * Initialize a reference to an on-disk 'pack' directory.
@@ -357,8 +361,15 @@ class PackDirectory {
 	}
 
 	boolean searchPacksAgain(PackList old) {
-		return ((!trustFolderStat) || old.snapshot.isModified(directory))
-				&& old != scanPacks(old);
+		long currentTimeMs = System.currentTimeMillis();
+		if ((lastFolderCheck + MIN_INTERVAL_BETWEEN_FOLDER_CHECKS_MSEC) > currentTimeMs) {
+			lastFolderCheck = currentTimeMs;
+			return
+				((!trustFolderStat) || old.snapshot.isModified(directory))
+					&& old != scanPacks(old);
+		} else {
+			return false;
+		}
 	}
 
 	void insert(Pack pack) {
